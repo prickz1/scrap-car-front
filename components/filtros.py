@@ -65,15 +65,15 @@ def _direcoes(marca, modelo, ano):
 
 
 _INFO_GERAL = (
-    "Treinado com todos os carros do banco (70.720 registros).\n"
-    "• R² = 0.86 — erra em média R$ 8.453\n"
+    "Treinado com todos os carros do banco (152.432 registros).\n"
+    "• R² = 0.91 — erra em média R$ 7.951\n"
     "• Cobre todas as marcas e modelos disponíveis\n"
     "• Menor precisão por incluir carros de luxo e exóticos junto com populares"
 )
 
 _INFO_POPULAR = (
-    "Treinado apenas com as 9 marcas mais vendidas no Brasil (58.735 registros).\n"
-    "• R² = 0.95 — erra em média R$ 5.303\n"
+    "Treinado apenas com as 9 marcas mais vendidas no Brasil (121.382 registros).\n"
+    "• R² = 0.94 — erra em média R$ 5.630\n"
     "• Marcas: Fiat, VW, Chevrolet, Ford, Hyundai, Renault, Toyota, Honda, Jeep\n"
     "• Mais preciso, porém limitado a essas marcas"
 )
@@ -86,8 +86,8 @@ def render_filtros() -> dict | None:
         index=None,
         horizontal=True,
         captions=[
-            "R²=0.86 · Todas as marcas",
-            "R²=0.95 · 9 marcas populares",
+            "R²=0.91 · Todas as marcas",
+            "R²=0.94 · 9 marcas populares",
         ],
     )
 
