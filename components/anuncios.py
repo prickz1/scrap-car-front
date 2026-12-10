@@ -24,6 +24,23 @@ def render_anuncios(filtros: dict, preco_justo: float | None, desvio: float | No
         return
 
     st.subheader(f"{len(anuncios)} anúncio(s) encontrado(s)")
+
+    if preco_justo is not None:
+        anuncios_ordenados = sorted(anuncios, key=lambda a: abs(preco_justo - a["preco"]))
+        proximos = anuncios_ordenados[:5]
+    else:
+        proximos = anuncios[:5]
+
+    aba_proximos, aba_todos = st.tabs([f"5 Mais Próximos do Preço Justo", f"Todos ({len(anuncios)})"])
+
+    with aba_proximos:
+        _render_lista(proximos, filtros, preco_justo, desvio)
+
+    with aba_todos:
+        _render_lista(anuncios, filtros, preco_justo, desvio)
+
+
+def _render_lista(anuncios: list, filtros: dict, preco_justo: float | None, desvio: float | None) -> None:
     for a in anuncios:
         km = f"{int(a['quilometragem']):,} km" if a.get("quilometragem") else "km não informado"
         cor = a.get("cor") or "—"
